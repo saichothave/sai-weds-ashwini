@@ -8,9 +8,8 @@ Static site. Open `index.html` in a browser, or host the folder on any static ho
 
 ## Add later
 - `images/hero.jpg` – optional background for the top banner
-- Background music: YouTube embed of "Indian Wedding Classical Instrumental" by M8 MusicX (video id `9Jq-VLMMVA0`, set via `data-video` on `#ytPlayer` in `index.html`).
+- Background music: YouTube embed of "Indian Wedding Classical Instrumental" by M8 MusicX (video id `9Jq-VLMMVA0`, set via `data-video` on `#ytPlayer` in `index.html`). The player is hidden; the music button plays/pauses it.
 
-Until the song is added, the music button stays silent.
 
 ## Events (all at Sai Vitthala Lawns, Shirdi, Near Sai Teerth Theme Park)
 - Engagement – 10 Feb 2027, 5:00 PM

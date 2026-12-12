@@ -186,22 +186,8 @@ a { color: inherit; }
 .music-toggle.playing .ripple.r2 { animation-delay: 1s; }
 @keyframes ripple { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
 
-/* Now-playing card (visible YouTube player) */
-.now-playing {
-  position: fixed; right: 18px; bottom: 84px; z-index: 59;
-  width: 132px; padding: 6px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, var(--maroon), var(--maroon-dark));
-  border: 1px solid var(--gold);
-  box-shadow: 0 10px 24px rgba(78,15,25,.35);
-  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
-  transition: opacity .4s, transform .4s;
-}
-.now-playing.show { opacity: 1; transform: none; pointer-events: auto; }
-.np-head { display: flex; align-items: center; gap: 6px; color: var(--gold-light); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; padding: 0 2px 5px; }
-.np-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); animation: heartbeat 1.4s infinite; }
-.np-player { width: 120px; height: 213px; border-radius: 9px; overflow: hidden; background: #000; }
-.np-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* Hidden YouTube audio player */
+.yt-hidden { position: fixed; left: -9999px; top: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
 
 /* ---------- Hero ---------- */
 .hero {

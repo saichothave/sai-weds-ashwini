@@ -49,7 +49,6 @@
   const gate = document.getElementById('gate');
   const openBtn = document.getElementById('openInvite');
   const toggle = document.getElementById('musicToggle');
-  const nowPlaying = document.getElementById('nowPlaying');
   const ytEl = document.getElementById('ytPlayer');
   const videoId = ytEl.dataset.video;
   let player = null;
@@ -60,7 +59,6 @@
   function setPlaying(on) {
     playing = on;
     toggle.classList.toggle('playing', on);
-    nowPlaying.classList.toggle('show', on);
   }
 
   window.onYouTubeIframeAPIReady = function () {
@@ -83,7 +81,6 @@
 
   function playMusic() {
     wantPlay = true;
-    nowPlaying.classList.add('show');
     if (ready) player.playVideo();
   }
   function pauseMusic() {
