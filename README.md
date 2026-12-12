@@ -1,0 +1,20 @@
+# Sai & Ashwini – Wedding Invitation
+
+Static site. Open `index.html` in a browser, or host the folder on any static host (GitHub Pages, Netlify, etc.).
+
+## Photos
+- `images/groom.jpg`, `images/bride.jpg` – shown in the Bride & Groom arch frames
+- `images/couple.jpg` – shown in the top banner arch frame
+
+## Add later
+- `images/hero.jpg` – optional background for the top banner
+- `music/song.mp3` – background song (use a file you have permission to use)
+
+Until the song is added, the music button stays silent.
+
+## Events (all at Sai Vitthala Lawns, Shirdi, Near Sai Teerth Theme Park)
+- Engagement – 10 Feb 2027, 5:00 PM
+- Haldi – 10 Feb 2027, 7:30 PM
+- Wedding – 11 Feb 2027, 12:30 PM
+
+Map: 19.772915, 74.477361

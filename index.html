@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai &amp; Ashwini – Wedding Invitation</title>
+  <meta name="description" content="Join us to celebrate the wedding of Sai &amp; Ashwini on 11th February 2027 at Sai Vitthala Lawns, Shirdi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Opening envelope -->
+  <div id="intro" class="intro">
+    <div class="intro-card">
+      <p class="eyebrow">You're Invited</p>
+      <h2 class="script">Sai &amp; Ashwini</h2>
+      <p class="intro-date">11th February 2027</p>
+      <button id="openInvite" class="btn">Open Invitation</button>
+    </div>
+  </div>
+
+  <!-- Music toggle -->
+  <button id="musicToggle" class="music-toggle" aria-label="Play or pause music" title="Play / Pause music">
+    <span class="music-icon">♪</span>
+  </button>
+  <!-- Replace music/song.mp3 with your preferred song later -->
+  <audio id="bgMusic" src="music/song.mp3" loop preload="auto"></audio>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content reveal">
+      <p class="eyebrow light">The Wedding Of</p>
+      <h1 class="script hero-names">Sai <span>&amp;</span> Ashwini</h1>
+      <div class="divider light">❦</div>
+      <p class="hero-date">11th February 2027</p>
+      <p class="hero-venue">Sai Vitthala Lawns, Shirdi</p>
+      <div class="couple-frame">
+        <img src="images/couple.jpg" alt="Sai and Ashwini" />
+      </div>
+      <a href="#couple" class="scroll-down">Scroll to Explore<span>⌄</span></a>
+    </div>
+  </header>
+
+  <!-- Couple -->
+  <section class="section" id="couple">
+    <div class="container">
+      <p class="eyebrow reveal">Meet the Couple</p>
+      <h2 class="section-title reveal">The Bride &amp; The Groom</h2>
+      <p class="section-sub reveal">Two families, two hearts and one beautiful beginning — we can't wait to celebrate with you.</p>
+
+      <div class="couple-grid">
+        <div class="person reveal">
+          <div class="photo-frame">
+            <img src="images/groom.jpg" alt="Sai" style="object-position: center top;" onerror="this.parentElement.classList.add('no-photo');this.remove();" />
+            <span class="initial">S</span>
+          </div>
+          <p class="role">The Groom</p>
+          <h3 class="script person-name">Sai</h3>
+          <p class="person-desc">Son of Sunil &amp; Chhaya Chothave 💛<br />Ghar ka pyara #ChotaBeta 💛</p>
+        </div>
+
+        <div class="heart-sep reveal">❤</div>
+
+        <div class="person reveal">
+          <div class="photo-frame">
+            <img src="images/bride.jpg" alt="Ashwini" onerror="this.parentElement.classList.add('no-photo');this.remove();" />
+            <span class="initial">A</span>
+          </div>
+          <p class="role">The Bride</p>
+          <h3 class="script person-name">Ashwini</h3>
+          <p class="person-desc">Daughter of Ashok &amp; Vidya Kote ❤️<br />Ghar ki laadli #BadiBeti ❤️</p>
+        </div>
+      </div>
+      <p class="tagline reveal">Two Hearts • One Journey • Forever Together</p>
+    </div>
+  </section>
+
+  <!-- Functions -->
+  <section class="section alt" id="events">
+    <div class="container">
+      <p class="eyebrow reveal">Celebrations</p>
+      <h2 class="section-title reveal">Wedding Functions</h2>
+      <p class="section-sub reveal">A celebration of love, colours and blessings.</p>
+
+      <div class="events-grid">
+        <article class="event-card reveal">
+          <div class="event-icon">💍</div>
+          <h3>Engagement</h3>
+          <p class="event-desc">The exchange of rings and promises, blessed by our families.</p>
+          <ul class="event-meta">
+            <li>📅 10th February 2027</li>
+            <li>🕔 5:00 PM</li>
+            <li>📍 Sai Vitthala Lawns, Shirdi, MH</li>
+          </ul>
+          <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.772915,74.477361">Get Directions</a>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-icon">🌼</div>
+          <h3>Haldi</h3>
+          <p class="event-desc">A celebration of turmeric, laughter, and blessings from our loved ones.</p>
+          <ul class="event-meta">
+            <li>📅 10th February 2027</li>
+            <li>🕢 7:30 PM</li>
+            <li>📍 Sai Vitthala Lawns, Shirdi, MH</li>
+          </ul>
+          <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.772915,74.477361">Get Directions</a>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-icon">🪔</div>
+          <h3>Wedding</h3>
+          <p class="event-desc">The moment we take our vows, surrounded by everyone we love.</p>
+          <ul class="event-meta">
+            <li>📅 11th February 2027</li>
+            <li>🕧 12:30 PM</li>
+            <li>📍 Sai Vitthala Lawns, Shirdi, MH</li>
+          </ul>
+          <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.772915,74.477361">Get Directions</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Save the date scratch card -->
+  <section class="section" id="save-date">
+    <div class="container">
+      <p class="eyebrow reveal">A Little Surprise</p>
+      <h2 class="section-title reveal">Save The Date</h2>
+      <p class="section-sub reveal">Scratch the golden card below to uncover the day our forever begins.</p>
+
+      <div class="scratch-wrap reveal">
+        <div class="scratch-content">
+          <div class="confetti-emoji">🎉</div>
+          <p class="eyebrow">Save the Date</p>
+          <p class="scratch-date">11th February 2027</p>
+          <p class="scratch-venue">Sai Vitthala Lawns, Shirdi</p>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <p class="hint reveal">Swipe across the card</p>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section class="section countdown-section" id="countdown">
+    <div class="container">
+      <p class="eyebrow light reveal">Counting Down</p>
+      <h2 class="section-title light reveal">Until We Say “I Do”</h2>
+      <div class="countdown reveal">
+        <div><span id="cd-days">00</span><small>Days</small></div>
+        <div><span id="cd-hours">00</span><small>Hours</small></div>
+        <div><span id="cd-mins">00</span><small>Minutes</small></div>
+        <div><span id="cd-secs">00</span><small>Seconds</small></div>
+      </div>
+      <p class="light reveal">11th February 2027 • 12:30 PM</p>
+      <p class="light reveal">Sai Vitthala Lawns, Shirdi</p>
+    </div>
+  </section>
+
+  <!-- Families -->
+  <section class="section alt" id="families">
+    <div class="container">
+      <p class="eyebrow reveal">With Blessings From</p>
+      <h2 class="section-title reveal">Our Families</h2>
+      <p class="section-sub reveal">Two families joining hands with love and gratitude.</p>
+      <div class="family-grid">
+        <div class="family-card reveal">
+          <p class="role">Groom's Family</p>
+          <h3>Chothave Family</h3>
+          <p>Son of Sunil &amp; Chhaya Chothave 💛<br />Ghar ka pyara #ChotaBeta 💛</p>
+        </div>
+        <div class="family-card reveal">
+          <p class="role">Bride's Family</p>
+          <h3>Kote Family</h3>
+          <p>Daughter of Ashok &amp; Vidya Kote ❤️<br />Ghar ki laadli #BadiBeti ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Venue -->
+  <section class="section" id="venue">
+    <div class="container">
+      <p class="eyebrow reveal">Find Us</p>
+      <h2 class="section-title reveal">The Venue</h2>
+      <div class="venue-card reveal">
+        <p class="role">Venue for All Functions</p>
+        <h3>Sai Vitthala Lawns, Shirdi</h3>
+        <p class="venue-address">Near Sai Teerth Theme Park, Shirdi, Maharashtra</p>
+        <p class="venue-time">Engagement &amp; Haldi – 10th Feb 2027 &nbsp;|&nbsp; Wedding – 11th Feb 2027, 12:30 PM</p>
+        <div class="map-wrap">
+          <iframe title="Sai Vitthala Lawns map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=19.772915,74.477361&amp;z=16&amp;output=embed"></iframe>
+        </div>
+        <div class="venue-actions">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.772915,74.477361">Get Directions</a>
+          <a class="btn outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=19.772915,74.477361">Open Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="quote">“Two souls, one heart, one beautiful journey.”</p>
+    <h2 class="script">Sai &amp; Ashwini</h2>
+    <p class="small-text">Made with ❤ for Sai &amp; Ashwini</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+(function () {
+  // Intro / music
+  const intro = document.getElementById('intro');
+  const openBtn = document.getElementById('openInvite');
+  const music = document.getElementById('bgMusic');
+  const toggle = document.getElementById('musicToggle');
+
+  document.body.classList.add('locked');
+
+  function setPlaying(playing) {
+    toggle.classList.toggle('playing', playing);
+    toggle.classList.toggle('muted', !playing);
+  }
+
+  function playMusic() {
+    const p = music.play();
+    if (p && p.then) p.then(() => setPlaying(true)).catch(() => setPlaying(false));
+  }
+
+  openBtn.addEventListener('click', () => {
+    intro.classList.add('hidden');
+    document.body.classList.remove('locked');
+    playMusic();
+  });
+
+  toggle.addEventListener('click', () => {
+    if (music.paused) playMusic();
+    else { music.pause(); setPlaying(false); }
+  });
+  setPlaying(false);
+
+  // Countdown to wedding: 11 Feb 2027, 12:30 PM IST
+  const target = new Date('2027-02-11T12:30:00+05:30').getTime();
+  const pad = (n) => String(n).padStart(2, '0');
+  const els = {
+    d: document.getElementById('cd-days'),
+    h: document.getElementById('cd-hours'),
+    m: document.getElementById('cd-mins'),
+    s: document.getElementById('cd-secs')
+  };
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    els.d.textContent = pad(Math.floor(diff / 86400000));
+    els.h.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    els.m.textContent = pad(Math.floor((diff % 3600000) / 60000));
+    els.s.textContent = pad(Math.floor((diff % 60000) / 1000));
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Scratch card
+  const canvas = document.getElementById('scratchCanvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+  let cleared = false;
+
+  function paintCover() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    g.addColorStop(0, '#b8892f');
+    g.addColorStop(0.5, '#f1d98b');
+    g.addColorStop(1, '#a77f2c');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillStyle = '#7a1f2b';
+    ctx.font = '600 20px "Cormorant Garamond", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('✦ Scratch Here ✦', rect.width / 2, rect.height / 2 + 6);
+  }
+
+  function pos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return { x: p.clientX - rect.left, y: p.clientY - rect.top };
+  }
+
+  function scratch(e) {
+    if (!drawing || cleared) return;
+    e.preventDefault();
+    const { x, y } = pos(e);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function checkCleared() {
+    if (cleared) return;
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let clear = 0;
+    for (let i = 3; i < data.length; i += 32) if (data[i] === 0) clear++;
+    if (clear / (data.length / 32) > 0.5) {
+      cleared = true;
+      canvas.classList.add('cleared');
+    }
+  }
+
+  canvas.addEventListener('mousedown', (e) => { drawing = true; scratch(e); });
+  canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: false });
+  canvas.addEventListener('mousemove', scratch);
+  canvas.addEventListener('touchmove', scratch, { passive: false });
+  ['mouseup', 'mouseleave', 'touchend'].forEach((ev) =>
+    canvas.addEventListener(ev, () => { if (drawing) { drawing = false; checkCleared(); } })
+  );
+
+  paintCover();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!cleared) paintCover(); });
+})();
