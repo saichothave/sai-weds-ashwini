@@ -5,42 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sai &amp; Ashwini – Wedding Invitation</title>
   <meta name="description" content="Join us to celebrate the wedding of Sai &amp; Ashwini on 11th February 2027 at Sai Vitthala Lawns, Shirdi." />
+  <meta property="og:title" content="Sai &amp; Ashwini – Wedding Invitation" />
+  <meta property="og:description" content="11th February 2027 • Sai Vitthala Lawns, Shirdi" />
+  <meta property="og:image" content="images/couple.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="locked">
 
-  <!-- Opening envelope -->
-  <div id="intro" class="intro">
-    <div class="intro-card">
+  <!-- Opening gate -->
+  <div id="gate" class="gate">
+    <div class="gate-door left"><div class="door-panel"></div></div>
+    <div class="gate-door right"><div class="door-panel"></div></div>
+    <div class="twinkles" data-count="26"></div>
+    <div class="gate-content">
       <p class="eyebrow">You're Invited</p>
-      <h2 class="script">Sai &amp; Ashwini</h2>
-      <p class="intro-date">11th February 2027</p>
-      <button id="openInvite" class="btn">Open Invitation</button>
+      <h1 class="script shimmer-text gate-names">Sai<span>&amp;</span>Ashwini</h1>
+      <div class="gold-line"></div>
+      <p class="gate-date">11th February 2027</p>
+      <button id="openInvite" class="gate-btn" aria-label="Open invitation">
+        <span class="gate-heart">❤</span>
+        <span>Tap to Open</span>
+      </button>
     </div>
   </div>
 
+  <!-- Falling petals -->
+  <div id="petals" class="petals" aria-hidden="true"></div>
+
   <!-- Music toggle -->
   <button id="musicToggle" class="music-toggle" aria-label="Play or pause music" title="Play / Pause music">
-    <span class="music-icon">♪</span>
+    <span class="ripple"></span><span class="ripple r2"></span>
+    <span class="music-note">♪</span>
+    <span class="eq"><i></i><i></i><i></i><i></i></span>
   </button>
-  <!-- Replace music/song.mp3 with your preferred song later -->
-  <audio id="bgMusic" src="music/song.mp3" loop preload="auto"></audio>
+  <!-- Add a song you have permission to use at music/song.mp3 -->
+  <audio id="bgMusic" src="music/song.mp3" loop preload="none"></audio>
 
   <!-- Hero -->
   <header class="hero" id="home">
-    <div class="hero-overlay"></div>
-    <div class="hero-content reveal">
-      <p class="eyebrow light">The Wedding Of</p>
-      <h1 class="script hero-names">Sai <span>&amp;</span> Ashwini</h1>
-      <div class="divider light">❦</div>
-      <p class="hero-date">11th February 2027</p>
-      <p class="hero-venue">Sai Vitthala Lawns, Shirdi</p>
-      <div class="couple-frame">
-        <img src="images/couple.jpg" alt="Sai and Ashwini" />
+    <div class="twinkles" data-count="18"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal">The Wedding Of</p>
+      <h1 class="script hero-names shimmer-text reveal">Sai <span>&amp;</span> Ashwini</h1>
+      <p class="hero-date reveal">11th February 2027</p>
+      <div class="hero-art reveal zoom">
+        <div class="glow-circle"></div>
+        <img class="float-slow" src="images/toon-wedding.webp" alt="Illustration of Sai and Ashwini as bride and groom" />
       </div>
+      <p class="hero-venue reveal">Sai Vitthala Lawns, Shirdi</p>
       <a href="#couple" class="scroll-down">Scroll to Explore<span>⌄</span></a>
     </div>
   </header>
@@ -53,26 +68,33 @@
       <p class="section-sub reveal">Two families, two hearts and one beautiful beginning — we can't wait to celebrate with you.</p>
 
       <div class="couple-grid">
-        <div class="person reveal">
+        <div class="person reveal from-left">
           <div class="photo-frame">
-            <img src="images/groom.jpg" alt="Sai" style="object-position: center top;" onerror="this.parentElement.classList.add('no-photo');this.remove();" />
-            <span class="initial">S</span>
+            <img src="images/groom.jpg" alt="Sai" style="object-position: center top;" />
           </div>
           <p class="role">The Groom</p>
           <h3 class="script person-name">Sai</h3>
           <p class="person-desc">Son of Sunil &amp; Chhaya Chothave 💛<br />Ghar ka pyara #ChotaBeta 💛</p>
         </div>
 
-        <div class="heart-sep reveal">❤</div>
+        <div class="heart-sep reveal zoom">
+          <span class="beat">❤</span>
+          <div class="hearts-rise" data-count="8"></div>
+        </div>
 
-        <div class="person reveal">
+        <div class="person reveal from-right">
           <div class="photo-frame">
-            <img src="images/bride.jpg" alt="Ashwini" onerror="this.parentElement.classList.add('no-photo');this.remove();" />
-            <span class="initial">A</span>
+            <img src="images/bride.jpg" alt="Ashwini" />
           </div>
           <p class="role">The Bride</p>
           <h3 class="script person-name">Ashwini</h3>
           <p class="person-desc">Daughter of Ashok &amp; Vidya Kote ❤️<br />Ghar ki laadli #BadiBeti ❤️</p>
+        </div>
+      </div>
+
+      <div class="together reveal zoom">
+        <div class="couple-frame">
+          <img src="images/couple.jpg" alt="Sai and Ashwini together" />
         </div>
       </div>
       <p class="tagline reveal">Two Hearts • One Journey • Forever Together</p>
@@ -87,39 +109,39 @@
       <p class="section-sub reveal">A celebration of love, colours and blessings.</p>
 
       <div class="events-grid">
-        <article class="event-card reveal">
-          <div class="event-icon">💍</div>
+        <article class="event-card reveal" style="--d:0s">
+          <div class="event-art"><img src="images/toon-engagement.webp" alt="Engagement illustration" /></div>
           <h3>Engagement</h3>
           <p class="event-desc">The exchange of rings and promises, blessed by our families.</p>
-          <ul class="event-meta">
-            <li>📅 10th February 2027</li>
-            <li>🕔 5:00 PM</li>
-            <li>📍 Sai Vitthala Lawns, Shirdi, MH</li>
-          </ul>
+          <div class="event-meta">
+            <span>📅 10th February 2027</span>
+            <span>🕔 5:00 PM</span>
+            <span>📍 Sai Vitthala Lawns, Shirdi, MH</span>
+          </div>
           <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.772915,74.477361">Get Directions</a>
         </article>
 
-        <article class="event-card reveal">
-          <div class="event-icon">🌼</div>
+        <article class="event-card reveal" style="--d:.15s">
+          <div class="event-art"><img src="images/toon-haldi.webp" alt="Haldi illustration" /></div>
           <h3>Haldi</h3>
           <p class="event-desc">A celebration of turmeric, laughter, and blessings from our loved ones.</p>
-          <ul class="event-meta">
-            <li>📅 10th February 2027</li>
-            <li>🕢 7:30 PM</li>
-            <li>📍 Sai Vitthala Lawns, Shirdi, MH</li>
-          </ul>
+          <div class="event-meta">
+            <span>📅 10th February 2027</span>
+            <span>🕢 7:30 PM</span>
+            <span>📍 Sai Vitthala Lawns, Shirdi, MH</span>
+          </div>
           <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.772915,74.477361">Get Directions</a>
         </article>
 
-        <article class="event-card reveal">
-          <div class="event-icon">🪔</div>
+        <article class="event-card reveal" style="--d:.3s">
+          <div class="event-art"><img src="images/toon-wedding.webp" alt="Wedding illustration" /></div>
           <h3>Wedding</h3>
           <p class="event-desc">The moment we take our vows, surrounded by everyone we love.</p>
-          <ul class="event-meta">
-            <li>📅 11th February 2027</li>
-            <li>🕧 12:30 PM</li>
-            <li>📍 Sai Vitthala Lawns, Shirdi, MH</li>
-          </ul>
+          <div class="event-meta">
+            <span>📅 11th February 2027</span>
+            <span>🕧 12:30 PM</span>
+            <span>📍 Sai Vitthala Lawns, Shirdi, MH</span>
+          </div>
           <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.772915,74.477361">Get Directions</a>
         </article>
       </div>
@@ -133,24 +155,26 @@
       <h2 class="section-title reveal">Save The Date</h2>
       <p class="section-sub reveal">Scratch the golden card below to uncover the day our forever begins.</p>
 
-      <div class="scratch-wrap reveal">
+      <div class="scratch-wrap reveal zoom">
         <div class="scratch-content">
           <div class="confetti-emoji">🎉</div>
-          <p class="eyebrow">Save the Date</p>
+          <p class="eyebrow light">Save the Date</p>
           <p class="scratch-date">11th February 2027</p>
           <p class="scratch-venue">Sai Vitthala Lawns, Shirdi</p>
         </div>
         <canvas id="scratchCanvas"></canvas>
       </div>
-      <p class="hint reveal">Swipe across the card</p>
+      <p class="hint reveal">Swipe across the card ✨</p>
     </div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
   </section>
 
   <!-- Countdown -->
   <section class="section countdown-section" id="countdown">
+    <div class="twinkles" data-count="20"></div>
     <div class="container">
       <p class="eyebrow light reveal">Counting Down</p>
-      <h2 class="section-title light reveal">Until We Say “I Do”</h2>
+      <h2 class="section-title light reveal">Until We Say “I Do” <span class="beat inline">❤</span></h2>
       <div class="countdown reveal">
         <div><span id="cd-days">00</span><small>Days</small></div>
         <div><span id="cd-hours">00</span><small>Hours</small></div>
@@ -169,12 +193,12 @@
       <h2 class="section-title reveal">Our Families</h2>
       <p class="section-sub reveal">Two families joining hands with love and gratitude.</p>
       <div class="family-grid">
-        <div class="family-card reveal">
+        <div class="family-card reveal from-left">
           <p class="role">Groom's Family</p>
           <h3>Chothave Family</h3>
           <p>Son of Sunil &amp; Chhaya Chothave 💛<br />Ghar ka pyara #ChotaBeta 💛</p>
         </div>
-        <div class="family-card reveal">
+        <div class="family-card reveal from-right">
           <p class="role">Bride's Family</p>
           <h3>Kote Family</h3>
           <p>Daughter of Ashok &amp; Vidya Kote ❤️<br />Ghar ki laadli #BadiBeti ❤️</p>
@@ -206,9 +230,11 @@
   </section>
 
   <footer class="footer">
-    <p class="quote">“Two souls, one heart, one beautiful journey.”</p>
-    <h2 class="script">Sai &amp; Ashwini</h2>
-    <p class="small-text">Made with ❤ for Sai &amp; Ashwini</p>
+    <div class="hearts-rise" data-count="14"></div>
+    <div class="footer-glow"></div>
+    <p class="quote reveal">“Two souls, one heart, one beautiful journey.”</p>
+    <h2 class="script shimmer-text reveal">Sai &amp; Ashwini</h2>
+    <p class="small-text">Made with <span class="beat inline">❤</span> for Sai &amp; Ashwini</p>
   </footer>
 
   <script src="js/main.js"></script>

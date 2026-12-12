@@ -18,3 +18,9 @@ Until the song is added, the music button stays silent.
 - Wedding – 11 Feb 2027, 12:30 PM
 
 Map: 19.772915, 74.477361
+
+## Illustrations & animations
+
+- `images/toon-wedding.webp`, `toon-engagement.webp`, `toon-haldi.webp` are original cartoon illustrations of the couple used in the hero and function cards.
+- Animations (opening doors, twinkles, falling petals, rising hearts, shimmer text, hover tilt/shine, music equalizer) are pure CSS/JS in `css/style.css` and `js/main.js`.
+

@@ -1,33 +1,79 @@
 (function () {
-  // Intro / music
-  const intro = document.getElementById('intro');
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  // Twinkling gold dots
+  document.querySelectorAll('.twinkles').forEach((box) => {
+    const n = +box.dataset.count || 15;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('i');
+      s.style.left = rand(0, 100) + '%';
+      s.style.top = rand(0, 100) + '%';
+      s.style.setProperty('--sz', rand(3, 8).toFixed(1) + 'px');
+      s.style.animationDelay = rand(0, 4).toFixed(2) + 's';
+      s.style.animationDuration = rand(2, 4.5).toFixed(2) + 's';
+      box.appendChild(s);
+    }
+  });
+
+  // Rising hearts
+  document.querySelectorAll('.hearts-rise').forEach((box) => {
+    const n = +box.dataset.count || 8;
+    for (let i = 0; i < n; i++) {
+      const h = document.createElement('i');
+      h.textContent = '❤';
+      h.style.left = rand(5, 95) + '%';
+      h.style.fontSize = rand(10, 22).toFixed(0) + 'px';
+      h.style.animationDelay = rand(0, 6).toFixed(2) + 's';
+      h.style.animationDuration = rand(5, 9).toFixed(2) + 's';
+      box.appendChild(h);
+    }
+  });
+
+  // Falling petals
+  const petals = document.getElementById('petals');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function spawnPetal() {
+    if (document.hidden) return;
+    const p = document.createElement('i');
+    p.className = Math.random() < 0.3 ? 'petal gold' : 'petal';
+    p.style.left = rand(0, 100) + 'vw';
+    p.style.setProperty('--drift', rand(-120, 120).toFixed(0) + 'px');
+    p.style.setProperty('--spin', rand(180, 720).toFixed(0) + 'deg');
+    p.style.setProperty('--sz', rand(10, 18).toFixed(0) + 'px');
+    p.style.animationDuration = rand(7, 13).toFixed(2) + 's';
+    p.addEventListener('animationend', () => p.remove());
+    petals.appendChild(p);
+  }
+
+  // Gate / music
+  const gate = document.getElementById('gate');
   const openBtn = document.getElementById('openInvite');
   const music = document.getElementById('bgMusic');
   const toggle = document.getElementById('musicToggle');
 
-  document.body.classList.add('locked');
-
   function setPlaying(playing) {
     toggle.classList.toggle('playing', playing);
-    toggle.classList.toggle('muted', !playing);
   }
-
   function playMusic() {
     const p = music.play();
     if (p && p.then) p.then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 
   openBtn.addEventListener('click', () => {
-    intro.classList.add('hidden');
+    gate.classList.add('open');
     document.body.classList.remove('locked');
     playMusic();
+    setTimeout(() => gate.classList.add('gone'), 1600);
+    if (!reduce) {
+      for (let i = 0; i < 12; i++) setTimeout(spawnPetal, i * 120);
+      setInterval(spawnPetal, 900);
+    }
   });
 
   toggle.addEventListener('click', () => {
     if (music.paused) playMusic();
     else { music.pause(); setPlaying(false); }
   });
-  setPlaying(false);
 
   // Countdown to wedding: 11 Feb 2027, 12:30 PM IST
   const target = new Date('2027-02-11T12:30:00+05:30').getTime();
@@ -55,6 +101,39 @@
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // 3D tilt on cards (pointer devices only)
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.event-card, .photo-frame, .couple-frame').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // Confetti burst
+  function confetti() {
+    const box = document.getElementById('confetti');
+    const colors = ['#d4a843', '#f1d98b', '#e85d8a', '#7a1f2b', '#ffb6c8'];
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement('i');
+      c.style.left = rand(10, 90) + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.setProperty('--x', rand(-160, 160).toFixed(0) + 'px');
+      c.style.setProperty('--r', rand(-720, 720).toFixed(0) + 'deg');
+      c.style.animationDelay = rand(0, 0.4).toFixed(2) + 's';
+      c.addEventListener('animationend', () => c.remove());
+      box.appendChild(c);
+    }
+  }
 
   // Scratch card
   const canvas = document.getElementById('scratchCanvas');
@@ -105,6 +184,7 @@
     if (clear / (data.length / 32) > 0.5) {
       cleared = true;
       canvas.classList.add('cleared');
+      confetti();
     }
   }
 
