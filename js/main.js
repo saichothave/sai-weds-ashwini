@@ -48,15 +48,48 @@
   // Gate / music
   const gate = document.getElementById('gate');
   const openBtn = document.getElementById('openInvite');
-  const music = document.getElementById('bgMusic');
   const toggle = document.getElementById('musicToggle');
+  const nowPlaying = document.getElementById('nowPlaying');
+  const ytEl = document.getElementById('ytPlayer');
+  const videoId = ytEl.dataset.video;
+  let player = null;
+  let ready = false;
+  let wantPlay = false;
+  let playing = false;
 
-  function setPlaying(playing) {
-    toggle.classList.toggle('playing', playing);
+  function setPlaying(on) {
+    playing = on;
+    toggle.classList.toggle('playing', on);
+    nowPlaying.classList.toggle('show', on);
   }
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('ytPlayer', {
+      videoId: videoId,
+      playerVars: { autoplay: 0, controls: 1, loop: 1, playlist: videoId, playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { ready = true; player.setVolume(70); if (wantPlay) player.playVideo(); },
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.PLAYING) setPlaying(true);
+          else if (e.data === YT.PlayerState.PAUSED) setPlaying(false);
+          else if (e.data === YT.PlayerState.ENDED) player.playVideo();
+        }
+      }
+    });
+  };
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
+
   function playMusic() {
-    const p = music.play();
-    if (p && p.then) p.then(() => setPlaying(true)).catch(() => setPlaying(false));
+    wantPlay = true;
+    nowPlaying.classList.add('show');
+    if (ready) player.playVideo();
+  }
+  function pauseMusic() {
+    wantPlay = false;
+    if (ready) player.pauseVideo();
+    setPlaying(false);
   }
 
   openBtn.addEventListener('click', () => {
@@ -71,8 +104,8 @@
   });
 
   toggle.addEventListener('click', () => {
-    if (music.paused) playMusic();
-    else { music.pause(); setPlaying(false); }
+    if (playing || wantPlay) pauseMusic();
+    else playMusic();
   });
 
   // Countdown to wedding: 11 Feb 2027, 12:30 PM IST

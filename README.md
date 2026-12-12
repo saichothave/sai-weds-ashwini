@@ -8,7 +8,7 @@ Static site. Open `index.html` in a browser, or host the folder on any static ho
 
 ## Add later
 - `images/hero.jpg` – optional background for the top banner
-- `music/song.mp3` – background song (use a file you have permission to use)
+- Background music: YouTube embed of "Indian Wedding Classical Instrumental" by M8 MusicX (video id `9Jq-VLMMVA0`, set via `data-video` on `#ytPlayer` in `index.html`).
 
 Until the song is added, the music button stays silent.
 
