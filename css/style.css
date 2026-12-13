@@ -515,3 +515,4 @@ html[lang="mr"] .countdown small { letter-spacing: .05em; font-size: .8rem; }
 /* Great Vibes capital A renders small; give it a lift */
 .script .cap { font-family: 'Allura', var(--script); font-style: normal; font-size: 1.12em; }
 
+.shimmer-text { padding-top: .12em; }

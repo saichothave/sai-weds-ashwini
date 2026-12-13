@@ -92,7 +92,7 @@ MR = [
     ('content="Sai &amp; Ashwini – Wedding Invitation"', 'content="साई &amp; अश्विनी – शुभविवाह निमंत्रण"'),
     ('content="11th February 2027 • Sai Vitthala Lawns, Shirdi"', 'content="११ फेब्रुवारी २०२७ • साई विठ्ठला लॉन्स, शिर्डी"'),
     ("family=Jost:wght@300;400;500", "family=Jost:wght@300;400;500&family=Kalam:wght@400;700&family=Mukta:wght@300;400;600&family=Tiro+Devanagari+Marathi:ital@0;1"),
-    ('<p class="eyebrow">You\'re Invited</p>', '<p class="eyebrow">सस्नेह निमंत्रण</p>'),
+    ('<p class="eyebrow">You\'re Invited to the Wedding of</p>', '<p class="eyebrow">सस्नेह निमंत्रण</p>'),
     (f"Sai<span>&amp;</span>{ASH}", "साई<span>&amp;</span>अश्विनी"),
     ('aria-label="Open invitation"', 'aria-label="निमंत्रण उघडा"'),
     ("<span>Tap to Open</span>", "<span>उघडा</span>"),
