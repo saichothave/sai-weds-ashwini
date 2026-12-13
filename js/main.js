@@ -187,7 +187,7 @@
     ctx.fillStyle = '#7a1f2b';
     ctx.font = '600 20px "Cormorant Garamond", serif';
     ctx.textAlign = 'center';
-    ctx.fillText('✦ Scratch Here ✦', rect.width / 2, rect.height / 2 + 6);
+    ctx.fillText(canvas.dataset.label || '✦ Scratch Here ✦', rect.width / 2, rect.height / 2 + 6);
   }
 
   function pos(e) {

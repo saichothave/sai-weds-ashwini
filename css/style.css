@@ -496,3 +496,18 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Marathi variant ---------- */
+html[lang="mr"] body { font-family: 'Mukta', var(--sans); font-weight: 400; }
+html[lang="mr"] .script { font-family: 'Kalam', var(--script); font-weight: 700; }
+html[lang="mr"] .gate-names, html[lang="mr"] .hero-names { line-height: 1.35; }
+html[lang="mr"] .gate-names { font-size: clamp(2.8rem, 10vw, 4.8rem); }
+html[lang="mr"] .hero-names { font-size: clamp(2.6rem, 9vw, 4.8rem); }
+html[lang="mr"] .person-name { font-size: 2.2rem; }
+html[lang="mr"] .event-card h3, html[lang="mr"] .scratch-date { font-family: 'Kalam', var(--script); font-weight: 700; font-size: 2.1rem; }
+html[lang="mr"] .section-title, html[lang="mr"] .family-card h3, html[lang="mr"] .venue-card h3,
+html[lang="mr"] .gate-date, html[lang="mr"] .hero-date, html[lang="mr"] .hero-venue,
+html[lang="mr"] .section-sub, html[lang="mr"] .tagline, html[lang="mr"] .quote, html[lang="mr"] .scratch-venue { font-family: 'Tiro Devanagari Marathi', var(--serif); }
+html[lang="mr"] .eyebrow, html[lang="mr"] .role { letter-spacing: .12em; font-size: .9rem; }
+html[lang="mr"] .gate-btn { font-size: .95rem; letter-spacing: .1em; }
+html[lang="mr"] .countdown small { letter-spacing: .05em; font-size: .8rem; }
