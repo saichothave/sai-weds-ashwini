@@ -1,15 +1,22 @@
-"""Generate invitation variants from index.html (groom-first, English).
+"""Generate invitation variants from index.html (English, groom first).
 
 Run from the repo root:  python tools/build_variants.py
-Outputs:
-  bride-first/index.html  - Ashwini & Sai, bride details shown first
-  marathi/index.html      - Marathi text (groom first)
+
+Outputs (GitHub Pages URLs under https://saichothave.github.io/):
+  marathi/index.html                 -> /sai-weds-ashwini/marathi/   (Marathi, groom first)
+  ../ashwini-weds-sai/index.html     -> /ashwini-weds-sai/           (English, bride first)
+  ../ashwini-weds-sai/marathi/...    -> /ashwini-weds-sai/marathi/   (Marathi, bride first)
+
+The bride-first site lives in the sibling repo saichothave/ashwini-weds-sai and
+loads its css/js/images from /sai-weds-ashwini/ so assets are kept in one place.
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+BRIDE_ROOT = ROOT.parent / "ashwini-weds-sai"
 BASE = (ROOT / "index.html").read_text(encoding="utf-8")
+ASH = '<em class="cap">A</em>shwini'  # enlarged script initial
 
 
 def sub(html, old, new, count=None):
@@ -19,9 +26,9 @@ def sub(html, old, new, count=None):
     return html.replace(old, new)
 
 
-def to_subfolder(html):
+def rebase_assets(html, prefix):
     for attr in ('href="css/', 'src="js/', 'src="images/', 'content="images/'):
-        html = sub(html, attr, attr.replace('="', '="../'))
+        html = sub(html, attr, attr.replace('="', '="' + prefix))
     return html
 
 
@@ -39,26 +46,41 @@ def swap_sides(block):
     return block.replace("from-left", "@@L").replace("from-right", "from-left").replace("@@L", "from-right")
 
 
-def bride_first(html):
-    html = to_subfolder(html)
-    html = sub(html, "Sai<span>&amp;</span>Ashwini", "Ashwini<span>&amp;</span>Sai", 1)
-    html = sub(html, "Sai <span>&amp;</span> Ashwini", "Ashwini <span>&amp;</span> Sai", 1)
-    html = sub(html, "Sai &amp; Ashwini", "Ashwini &amp; Sai")
-    html = sub(html, "Sai and Ashwini", "Ashwini and Sai")
-    html = sub(html, "The Groom &amp; The Bride", "The Bride &amp; The Groom", 1)
-    groom = r'<div class="person reveal from-left">.*?#ChotaBeta.*?</div>\s*</div>'
-    bride = r'<div class="person reveal from-right">.*?#BadiBeti.*?</div>\s*</div>'
+EN_SWAPS = [
+    (f"Sai<span>&amp;</span>{ASH}", f"{ASH}<span>&amp;</span>Sai"),
+    (f"Sai <span>&amp;</span> {ASH}", f"{ASH} <span>&amp;</span> Sai"),
+    (f"Sai &amp; {ASH}", f"{ASH} &amp; Sai"),
+    ("Sai &amp; Ashwini", "Ashwini &amp; Sai"),
+    ("Sai and Ashwini", "Ashwini and Sai"),
+    ("The Groom &amp; The Bride", "The Bride &amp; The Groom"),
+]
+MR_SWAPS = [
+    ("साई<span>&amp;</span>अश्विनी", "अश्विनी<span>&amp;</span>साई"),
+    ("साई <span>&amp;</span> अश्विनी", "अश्विनी <span>&amp;</span> साई"),
+    ("साई &amp; अश्विनी", "अश्विनी &amp; साई"),
+    ("साई आणि अश्विनी", "अश्विनी आणि साई"),
+    ("वर-वधू", "वधू-वर"),
+    ("वर आणि वधू", "वधू आणि वर"),
+    ("साई &amp; अश्विनीसाठी", "अश्विनी &amp; साईसाठी"),
+]
+
+
+def bride_first(html, swaps, groom_tag, bride_tag):
+    for old, new in swaps:
+        if old in html:
+            html = html.replace(old, new)
+    groom = rf'<div class="person reveal from-left">.*?{groom_tag}.*?</div>\s*</div>'
+    bride = rf'<div class="person reveal from-right">.*?{bride_tag}.*?</div>\s*</div>'
     html = swap_blocks(html, groom, bride)
     groom_f = r'<div class="family-card reveal from-left">.*?</div>'
     bride_f = r'<div class="family-card reveal from-right">.*?</div>'
     html = swap_blocks(html, groom_f, bride_f)
     # mirror slide-in directions so the first card still enters from the left
-    start = html.index('<div class="couple-grid">')
-    end = html.index('<div class="together')
-    html = html[:start] + swap_sides(html[start:end]) + html[end:]
-    start = html.index('<div class="family-grid">')
-    end = html.index('</section>', start)
-    html = html[:start] + swap_sides(html[start:end]) + html[end:]
+    for start_tag, end_tag in (('<div class="couple-grid">', '<div class="together'),
+                               ('<div class="family-grid">', '</section>')):
+        start = html.index(start_tag)
+        end = html.index(end_tag, start)
+        html = html[:start] + swap_sides(html[start:end]) + html[end:]
     return html
 
 
@@ -71,12 +93,12 @@ MR = [
     ('content="11th February 2027 • Sai Vitthala Lawns, Shirdi"', 'content="११ फेब्रुवारी २०२७ • साई विठ्ठला लॉन्स, शिर्डी"'),
     ("family=Jost:wght@300;400;500", "family=Jost:wght@300;400;500&family=Kalam:wght@400;700&family=Mukta:wght@300;400;600&family=Tiro+Devanagari+Marathi:ital@0;1"),
     ('<p class="eyebrow">You\'re Invited</p>', '<p class="eyebrow">सस्नेह निमंत्रण</p>'),
-    ("Sai<span>&amp;</span>Ashwini", "साई<span>&amp;</span>अश्विनी"),
+    (f"Sai<span>&amp;</span>{ASH}", "साई<span>&amp;</span>अश्विनी"),
     ('aria-label="Open invitation"', 'aria-label="निमंत्रण उघडा"'),
     ("<span>Tap to Open</span>", "<span>उघडा</span>"),
     ('aria-label="Play or pause music" title="Play / Pause music"', 'aria-label="संगीत सुरू / बंद" title="संगीत सुरू / बंद"'),
     ('<p class="eyebrow reveal">The Wedding Of</p>', '<p class="eyebrow reveal">॥ शुभविवाह ॥</p>'),
-    ("Sai <span>&amp;</span> Ashwini", "साई <span>&amp;</span> अश्विनी"),
+    (f"Sai <span>&amp;</span> {ASH}", "साई <span>&amp;</span> अश्विनी"),
     ('alt="Illustration of Sai and Ashwini as bride and groom"', 'alt="वर-वधू साई आणि अश्विनी"'),
     ("Scroll to Explore", "पुढे पाहा"),
     ('<p class="eyebrow reveal">Meet the Couple</p>', '<p class="eyebrow reveal">वधू-वर परिचय</p>'),
@@ -90,9 +112,9 @@ MR = [
      "सौ. छाया व श्री. सुनील चोथवे यांचे सुपुत्र 💛<br />घरचा लाडका #धाकटा_लेक 💛"),
     ('alt="Ashwini"', 'alt="अश्विनी"'),
     ('<p class="role">The Bride</p>', '<p class="role">वधू</p>'),
-    ('<h3 class="script person-name">Ashwini</h3>', '<h3 class="script person-name">चि. सौ. कां. अश्विनी</h3>'),
+    (f'<h3 class="script person-name">{ASH}</h3>', '<h3 class="script person-name">चि. सौ. कां. अश्विनी</h3>'),
     ("Daughter of Ashok &amp; Vidya Kote ❤️<br />Ghar ki laadli #BadiBeti ❤️",
-     "सौ. विद्या व श्री. अशोक कोटे यांची ज्येष्ठ कन्या ❤️<br />घरची लाडकी #मोठी_लेक ❤️"),
+     "सौ. विद्या व श्री. अशोक कोते यांची ज्येष्ठ कन्या ❤️<br />घरची लाडकी #मोठी_लेक ❤️"),
     ('alt="Sai and Ashwini together"', 'alt="साई आणि अश्विनी"'),
     ("Two Hearts • One Journey • Forever Together", "दोन मने • एक प्रवास • सदैव सोबत"),
     ('<p class="eyebrow reveal">Celebrations</p>', '<p class="eyebrow reveal">मंगल सोहळे</p>'),
@@ -138,7 +160,7 @@ MR = [
     ("Groom's Family", "वरपक्ष"),
     ("<h3>Chothave Family</h3>", "<h3>चोथवे परिवार</h3>"),
     ("Bride's Family", "वधूपक्ष"),
-    ("<h3>Kote Family</h3>", "<h3>कोटे परिवार</h3>"),
+    ("<h3>Kote Family</h3>", "<h3>कोते परिवार</h3>"),
     ('<p class="eyebrow reveal">Find Us</p>', '<p class="eyebrow reveal">पत्ता</p>'),
     ("The Venue", "विवाहस्थळ"),
     ("Venue for All Functions", "सर्व कार्यक्रमांचे स्थळ"),
@@ -150,14 +172,13 @@ MR = [
     ("“Two souls, one heart, one beautiful journey.”", "“दोन जीव, एक मन, एक सुंदर प्रवास.”"),
     ("Made with <span class=\"beat inline\">❤</span> for Sai &amp; Ashwini",
      "साई &amp; अश्विनीसाठी <span class=\"beat inline\">❤</span> प्रेमाने"),
-    ("Sai &amp; Ashwini", "साई &amp; अश्विनी"),
+    (f"Sai &amp; {ASH}", "साई &amp; अश्विनी"),
     ("11th February 2027", "११ फेब्रुवारी २०२७"),
     ("Sai Vitthala Lawns, Shirdi", "साई विठ्ठला लॉन्स, शिर्डी"),
 ]
 
 
 def marathi(html):
-    html = to_subfolder(html)
     for old, new in MR:
         html = sub(html, old, new)
     leftover = [w for w in ("Sai", "Ashwini", "February", "PM") if re.search(rf">[^<]*\b{w}\b[^<]*<", html)]
@@ -166,8 +187,14 @@ def marathi(html):
     return html
 
 
-for folder, build in (("bride-first", bride_first), ("marathi", marathi)):
-    out = ROOT / folder / "index.html"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(build(BASE), encoding="utf-8")
-    print("wrote", out.relative_to(ROOT))
+SHARED = "/sai-weds-ashwini/"
+outputs = {
+    ROOT / "marathi": rebase_assets(marathi(BASE), "../"),
+    BRIDE_ROOT: rebase_assets(bride_first(BASE, EN_SWAPS, "#ChotaBeta", "#BadiBeti"), SHARED),
+    BRIDE_ROOT / "marathi": rebase_assets(
+        bride_first(marathi(BASE), MR_SWAPS, "#धाकटा_लेक", "#मोठी_लेक"), SHARED),
+}
+for folder, html in outputs.items():
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(html, encoding="utf-8")
+    print("wrote", folder / "index.html")

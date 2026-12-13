@@ -511,3 +511,7 @@ html[lang="mr"] .section-sub, html[lang="mr"] .tagline, html[lang="mr"] .quote, 
 html[lang="mr"] .eyebrow, html[lang="mr"] .role { letter-spacing: .12em; font-size: .9rem; }
 html[lang="mr"] .gate-btn { font-size: .95rem; letter-spacing: .1em; }
 html[lang="mr"] .countdown small { letter-spacing: .05em; font-size: .8rem; }
+
+/* Great Vibes capital A renders small; give it a lift */
+.script .cap { font-family: 'Allura', var(--script); font-style: normal; font-size: 1.12em; }
+

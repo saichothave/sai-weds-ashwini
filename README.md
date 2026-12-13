@@ -28,9 +28,11 @@ Map: 19.772915, 74.477361
 
 | URL | Variant |
 |---|---|
-| `/` | English, groom first (source of truth: `index.html`) |
-| `/bride-first/` | English, bride first |
-| `/marathi/` | Marathi |
+| https://saichothave.github.io/sai-weds-ashwini/ | English, groom first (source of truth: `index.html`) |
+| https://saichothave.github.io/sai-weds-ashwini/marathi/ | Marathi, groom first |
+| https://saichothave.github.io/ashwini-weds-sai/ | English, bride first |
+| https://saichothave.github.io/ashwini-weds-sai/marathi/ | Marathi, bride first |
 
-Edit `index.html` only, then regenerate the variants with `python tools/build_variants.py` (Marathi translations live in that script).
+The bride-first site lives in the [ashwini-weds-sai](https://github.com/saichothave/ashwini-weds-sai) repo (cloned next to this one) and loads css/js/images from `/sai-weds-ashwini/`.
 
+Edit `index.html` only, then run `python tools/build_variants.py` and commit/push **both** repos. Marathi translations live in that script.
