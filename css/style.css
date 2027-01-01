@@ -518,5 +518,3 @@ html[lang="mr"] .countdown small { letter-spacing: .05em; font-size: .8rem; }
 .script .cap { font-family: 'Allura', var(--script); font-style: normal; font-size: 1.12em; }
 
 .shimmer-text { padding-top: .12em; }
-/* art cut off at the bottom: sink it below the frame so the float never shows the edge */
-.event-art img.cropped { height: 104%; margin-bottom: -6%; }
