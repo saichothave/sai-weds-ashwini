@@ -94,7 +94,7 @@
     document.body.classList.remove('locked');
     playMusic();
     setTimeout(() => gate.classList.add('gone'), 1600);
-    setTimeout(startAutoScroll, 2600);
+    armAutoScroll(2600);
     if (!reduce) {
       for (let i = 0; i < 12; i++) setTimeout(spawnPetal, i * 120);
       setInterval(spawnPetal, 900);
@@ -102,17 +102,25 @@
   });
 
   // Gently scroll through the invitation after it opens; any user input stops it for good.
+  // Stop listeners are armed immediately so input during the start delay also cancels it.
+  const stopEvents = ['wheel', 'touchstart', 'mousedown', 'keydown'];
   let autoScrolling = false;
+  let autoScrollCancelled = false;
+  let autoScrollTimer = null;
   function stopAutoScroll() {
     autoScrolling = false;
-    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((ev) =>
-      window.removeEventListener(ev, stopAutoScroll));
+    autoScrollCancelled = true;
+    clearTimeout(autoScrollTimer);
+    stopEvents.forEach((ev) => window.removeEventListener(ev, stopAutoScroll));
+  }
+  function armAutoScroll(delay) {
+    if (reduce || autoScrollCancelled || autoScrollTimer) return;
+    stopEvents.forEach((ev) => window.addEventListener(ev, stopAutoScroll, { passive: true }));
+    autoScrollTimer = setTimeout(startAutoScroll, delay);
   }
   function startAutoScroll() {
-    if (reduce || autoScrolling) return;
+    if (reduce || autoScrolling || autoScrollCancelled) return;
     autoScrolling = true;
-    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((ev) =>
-      window.addEventListener(ev, stopAutoScroll, { passive: true }));
     const speed = 45; // px per second
     let y = window.scrollY;
     let last = performance.now();
