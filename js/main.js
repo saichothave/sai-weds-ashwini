@@ -94,11 +94,39 @@
     document.body.classList.remove('locked');
     playMusic();
     setTimeout(() => gate.classList.add('gone'), 1600);
+    setTimeout(startAutoScroll, 2600);
     if (!reduce) {
       for (let i = 0; i < 12; i++) setTimeout(spawnPetal, i * 120);
       setInterval(spawnPetal, 900);
     }
   });
+
+  // Gently scroll through the invitation after it opens; any user input stops it for good.
+  let autoScrolling = false;
+  function stopAutoScroll() {
+    autoScrolling = false;
+    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((ev) =>
+      window.removeEventListener(ev, stopAutoScroll));
+  }
+  function startAutoScroll() {
+    if (reduce || autoScrolling) return;
+    autoScrolling = true;
+    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, stopAutoScroll, { passive: true }));
+    const speed = 45; // px per second
+    let y = window.scrollY;
+    let last = performance.now();
+    function step(now) {
+      if (!autoScrolling) return;
+      y += (speed * (now - last)) / 1000;
+      last = now;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (y >= max) { window.scrollTo({ top: max, behavior: 'instant' }); stopAutoScroll(); return; }
+      window.scrollTo({ top: y, behavior: 'instant' });
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
 
   toggle.addEventListener('click', () => {
     if (playing || wantPlay) pauseMusic();

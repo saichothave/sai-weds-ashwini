@@ -212,6 +212,8 @@ a { color: inherit; }
 .hero-date { font-family: var(--serif); font-size: 1.4rem; letter-spacing: .15em; color: var(--maroon); }
 .hero-art { position: relative; width: min(320px, 78vw); margin: 1.2rem auto .6rem; }
 .hero-art img { position: relative; z-index: 1; filter: drop-shadow(0 18px 20px rgba(122,31,43,.2)); }
+/* keep names, art, venue and the scroll hint on one phone screen */
+.hero-art img { width: auto; margin: 0 auto; max-height: calc(100vh - 360px); max-height: calc(100svh - 360px); min-height: 240px; }
 .glow-circle {
   position: absolute; left: 50%; top: 52%; width: 92%; aspect-ratio: 1;
   transform: translate(-50%, -50%);
