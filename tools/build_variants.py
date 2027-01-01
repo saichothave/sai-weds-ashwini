@@ -27,7 +27,7 @@ def sub(html, old, new, count=None):
 
 
 def rebase_assets(html, prefix):
-    for attr in ('href="css/', 'src="js/', 'src="images/', 'content="images/'):
+    for attr in ('href="css/', 'src="js/', 'src="images/'):
         html = sub(html, attr, attr.replace('="', '="' + prefix))
     return html
 
@@ -188,11 +188,23 @@ def marathi(html):
 
 
 SHARED = "/sai-weds-ashwini/"
+SITE = "https://saichothave.github.io"
+
+
+def preview(html, path, card):
+    """Point the link-preview tags (WhatsApp etc.) at this page's URL and card image."""
+    html = sub(html, f'content="{SITE}{SHARED}"', f'content="{SITE}{path}"', 1)
+    return sub(html, "images/preview-en-groom.jpg", f"images/{card}.jpg", 2)
+
+
 outputs = {
-    ROOT / "marathi": rebase_assets(marathi(BASE), "../"),
-    BRIDE_ROOT: rebase_assets(bride_first(BASE, EN_SWAPS, "#ChotaBeta", "#BadiBeti"), SHARED),
-    BRIDE_ROOT / "marathi": rebase_assets(
+    ROOT / "marathi": preview(rebase_assets(marathi(BASE), "../"),
+                              SHARED + "marathi/", "preview-mr-groom"),
+    BRIDE_ROOT: preview(rebase_assets(bride_first(BASE, EN_SWAPS, "#ChotaBeta", "#BadiBeti"), SHARED),
+                        "/ashwini-weds-sai/", "preview-en-bride"),
+    BRIDE_ROOT / "marathi": preview(rebase_assets(
         bride_first(marathi(BASE), MR_SWAPS, "#धाकटा_लेक", "#मोठी_लेक"), SHARED),
+        "/ashwini-weds-sai/marathi/", "preview-mr-bride"),
 }
 for folder, html in outputs.items():
     folder.mkdir(parents=True, exist_ok=True)

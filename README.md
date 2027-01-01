@@ -36,3 +36,8 @@ Map: 19.772915, 74.477361
 The bride-first site lives in the [ashwini-weds-sai](https://github.com/saichothave/ashwini-weds-sai) repo (cloned next to this one) and loads css/js/images from `/sai-weds-ashwini/`.
 
 Edit `index.html` only, then run `python tools/build_variants.py` and commit/push **both** repos. Marathi translations live in that script.
+
+## Link previews (WhatsApp)
+
+Each page has absolute `og:*` tags pointing to a 1200×630 card in `images/preview-*.jpg`. Regenerate the cards with `python tools/build_previews.py` (uses Microsoft Edge headless) if names, date or the hero art change.
+

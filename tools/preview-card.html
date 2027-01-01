@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- 1200x630 link-preview card, rendered by tools/build_previews.py. Query: ?a=Left&b=Right&top=..&date=..&place=..&lang=en|mr -->
+<html>
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Kalam:wght@700&family=Tiro+Devanagari+Marathi&display=block" rel="stylesheet" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 45%, #fffaf0 0%, #fbe9df 55%, #f3d3c6 100%);
+    font-family: 'Jost', sans-serif; color: #7a1f2b; position: relative;
+  }
+  .border { position: absolute; inset: 18px; border: 2px solid #c9973a; border-radius: 18px; }
+  .border::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(201,151,58,.5); border-radius: 12px; }
+  .top { position: absolute; top: 48px; width: 100%; text-align: center; letter-spacing: .32em; font-size: 22px; color: #a8792c; text-transform: uppercase; }
+  .art { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); height: 430px; }
+  .halo { position: absolute; left: 50%; top: 52%; width: 440px; height: 440px; transform: translate(-50%, -50%); border-radius: 50%;
+          background: radial-gradient(circle, rgba(255,243,212,.95) 0%, rgba(255,243,212,0) 70%); }
+  .name { position: absolute; top: 215px; width: 360px; text-align: center; font-family: 'Great Vibes', cursive; font-size: 104px; line-height: 1.1;
+          background: linear-gradient(180deg, #d9a94a, #9c6b1f); -webkit-background-clip: text; color: transparent; }
+  .name .cap { font-family: 'Allura', cursive; font-size: 1.1em; }
+  .a { left: 40px; } .b { right: 40px; }
+  .amp { position: absolute; top: 330px; width: 360px; text-align: center; font-family: 'Great Vibes', cursive; font-size: 46px; color: #c9973a; }
+  .amp.l { left: 40px; } .amp.r { right: 40px; }
+  .date { position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+          background: #7a1f2b; color: #fff3d4; padding: 12px 34px; border-radius: 40px; font-size: 26px; letter-spacing: .08em;
+          font-family: 'Cormorant Garamond', serif; font-weight: 600; box-shadow: 0 6px 18px rgba(122,31,43,.3); }
+  .mr .name { font-family: 'Kalam', cursive; font-size: 92px; top: 225px; }
+  .mr .top { letter-spacing: .12em; font-family: 'Tiro Devanagari Marathi', serif; font-size: 26px; }
+  .mr .date { font-family: 'Tiro Devanagari Marathi', serif; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <div class="border"></div>
+  <div class="top" id="top"></div>
+  <div class="halo"></div>
+  <img class="art" src="../images/art-hero.webp" />
+  <div class="name a" id="a"></div>
+  <div class="name b" id="b"></div>
+  <div class="date" id="date"></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const cap = (s) => s === 'Ashwini' ? '<span class="cap">A</span>shwini' : s;
+    document.body.className = q.get('lang') || 'en';
+    document.getElementById('a').innerHTML = cap(q.get('a'));
+    document.getElementById('b').innerHTML = cap(q.get('b'));
+    document.getElementById('top').textContent = q.get('top');
+    document.getElementById('date').textContent = q.get('date');
+  </script>
+</body>
+</html>
