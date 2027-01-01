@@ -30,9 +30,9 @@ Map: 19.772915, 74.477361
 |---|---|
 | https://saichothave.github.io/sai-weds-ashwini/ | English, groom first (source of truth: `index.html`) |
 | https://saichothave.github.io/sai-weds-ashwini/marathi/ | Marathi, groom first |
-| https://saichothave.github.io/ashwini-weds-sai/ | English, bride first |
-| https://saichothave.github.io/ashwini-weds-sai/marathi/ | Marathi, bride first |
+| https://saichothave.github.io/ashwini-weds-sai/ | Redirects to the English invitation |
+| https://saichothave.github.io/ashwini-weds-sai/marathi/ | Redirects to the Marathi invitation |
 
-The bride-first site lives in the [ashwini-weds-sai](https://github.com/saichothave/ashwini-weds-sai) repo (cloned next to this one) and loads css/js/images from `/sai-weds-ashwini/`.
+The bride-first pages are currently turned off (`PUBLISH_BRIDE_FIRST = False` in the script), so the [ashwini-weds-sai](https://github.com/saichothave/ashwini-weds-sai) repo only holds redirect pages. Set it to `True` and rerun to bring them back.
 
 Edit `index.html` only, then run `python tools/build_variants.py` and commit/push **both** repos. Marathi translations live in that script.

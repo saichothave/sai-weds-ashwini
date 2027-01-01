@@ -188,12 +188,44 @@ def marathi(html):
 
 
 SHARED = "/sai-weds-ashwini/"
-outputs = {
-    ROOT / "marathi": rebase_assets(marathi(BASE), "../"),
-    BRIDE_ROOT: rebase_assets(bride_first(BASE, EN_SWAPS, "#ChotaBeta", "#BadiBeti"), SHARED),
-    BRIDE_ROOT / "marathi": rebase_assets(
-        bride_first(marathi(BASE), MR_SWAPS, "#धाकटा_लेक", "#मोठी_लेक"), SHARED),
-}
+SITE = "https://saichothave.github.io"
+
+
+def redirect(target, title, desc):
+    """Alias page: keeps link-preview tags, then sends the visitor to `target`."""
+    url = SITE + target
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>{title}</title>
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:image" content="{SITE}{SHARED}images/couple-photo.jpg" />
+  <meta property="og:url" content="{url}" />
+  <link rel="canonical" href="{url}" />
+  <meta http-equiv="refresh" content="0; url={target}" />
+  <script>location.replace({target!r} + location.search + location.hash);</script>
+</head>
+<body><a href="{target}">{title}</a></body>
+</html>
+"""
+
+
+# Bride-first pages are no longer published; set to True to generate them again.
+PUBLISH_BRIDE_FIRST = False
+outputs = {ROOT / "marathi": rebase_assets(marathi(BASE), "../")}
+if PUBLISH_BRIDE_FIRST:
+    outputs[BRIDE_ROOT] = rebase_assets(bride_first(BASE, EN_SWAPS, "#ChotaBeta", "#BadiBeti"), SHARED)
+    outputs[BRIDE_ROOT / "marathi"] = rebase_assets(
+        bride_first(marathi(BASE), MR_SWAPS, "#धाकटा_लेक", "#मोठी_लेक"), SHARED)
+else:
+    outputs[BRIDE_ROOT] = redirect(
+        SHARED, "Sai &amp; Ashwini – Wedding Invitation",
+        "11th February 2027 • Sai Vitthala Lawns, Shirdi")
+    outputs[BRIDE_ROOT / "marathi"] = redirect(
+        SHARED + "marathi/", "साई &amp; अश्विनी – शुभविवाह निमंत्रण",
+        "११ फेब्रुवारी २०२७ • साई विठ्ठला लॉन्स, शिर्डी")
 for folder, html in outputs.items():
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(html, encoding="utf-8")
